@@ -1,0 +1,31 @@
+// Prisma schema for OralVis Healthcare
+// Run: npx prisma migrate dev --name init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id       Int     @id @default(autoincrement())
+  email    String  @unique
+  password String
+  role     String  // 'technician' or 'dentist'
+  scans    Scan[]
+}
+
+model Scan {
+  id          Int      @id @default(autoincrement())
+  patientName String
+  patientId   String
+  scanType    String
+  region      String
+  imageUrl    String
+  uploadDate  DateTime @default(now())
+  user        User?    @relation(fields: [userId], references: [id])
+  userId      Int?
+}
